@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Meri Arfu • Happy New Year 2027 ✨</title>
+  <meta name="theme-color" content="#140421" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;0,900;1,600;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false"></svg>
+
+  <!-- Global Vibrant Aurora Backdrop -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-orb orb-4"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Color wash pulse when tapping color orbs -->
+  <div class="color-wash" id="color-wash" aria-hidden="true"></div>
+
+  <!-- Full-screen Interactive Canvas: stars, petals, embers, tap sparks, fireworks -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Scroll Progress Ribbon -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Minimal Floating Top HUD -->
+  <header class="hud" aria-label="New Year Surprise Controls">
+    <div class="hud-pill countdown-pill" id="countdown-pill" title="Countdown to New Year 2027">
+      <span class="pulse-dot"></span>
+      <span id="hud-countdown">Counting to 2027…</span>
+    </div>
+    <button class="hud-pill sound-pill" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle romantic background melody">
+      <span class="sound-icon" id="sound-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path class="wave wave-1" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          <path class="wave wave-2" d="M19 5a10 10 0 0 1 0 14"></path>
+        </svg>
+      </span>
+      <span id="sound-label">Play Music</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         CHAPTER 0: BOLD ANIMATED "ARE YOU READY?" HERO
+    ============================================================= -->
+    <section class="chapter hero-section" id="hero" data-theme="hero">
+      <div class="hero-rings" aria-hidden="true">
+        <span class="ring ring-a"></span>
+        <span class="ring ring-b"></span>
+        <span class="ring ring-c"></span>
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow-badge hero-animate" style="--d: 0.1s">
+          <span class="sparkle-star">✦</span>
+          <span>New Year's Eve • 2026 → 2027</span>
+          <span class="sparkle-star">✦</span>
+        </div>
+
+        <h1 class="ready-title" aria-label="Are You Ready?">
+          <span class="ready-line">
+            <span class="ready-word" data-word="ARE">
+              <span class="char" style="--i:0">A</span><span class="char" style="--i:1">R</span><span class="char" style="--i:2">E</span>
+            </span>
+            <span class="ready-word" data-word="YOU">
+              <span class="char" style="--i:3">Y</span><span class="char" style="--i:4">O</span><span class="char" style="--i:5">U</span>
+            </span>
+          </span>
+          <span class="ready-line ready-accent-line">
+            <span class="ready-word ready-glow" data-word="READY?">
+              <span class="char" style="--i:6">R</span><span class="char" style="--i:7">E</span><span class="char" style="--i:8">A</span><span class="char" style="--i:9">D</span><span class="char" style="--i:10">Y</span><span class="char q-mark" style="--i:11">?</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="hero-sub hero-animate" style="--d: 1.45s">
+          Put your volume up, tap anywhere for magic,<br />
+          and scroll slowly… tonight is all about you.
+        </p>
+
+        <a href="#arfu" class="scroll-cue hero-animate" style="--d: 1.8s" aria-label="Scroll down to start the surprise">
+          <span class="scroll-cue-text">Begin the Surprise</span>
+          <span class="scroll-cue-mouse">
+            <span class="scroll-cue-wheel"></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 1: "MERI ARFU… ARE YOU READY FOR THE SURPRISE?"
+    ============================================================= -->
+    <section class="chapter arfu-section" id="arfu" data-theme="arfu">
+      <div class="floating-petals-tag" aria-hidden="true">
+        <span class="halo-heart h1">♥</span>
+        <span class="halo-heart h2">✦</span>
+        <span class="halo-heart h3">♥</span>
+        <span class="halo-heart h4">✧</span>
+      </div>
+
+      <div class="arfu-container">
+        <p class="chapter-kicker reveal">Just one person on my mind tonight</p>
+
+        <h2 class="arfu-headline reveal" style="--delay: 0.12s">
+          <span class="arfu-script">Meri Arfu<span class="ellipsis">…</span></span>
+        </h2>
+
+        <p class="arfu-question reveal" style="--delay: 0.28s">
+          are you ready for the <span class="gradient-text-warm">surprise?</span>
+        </p>
+
+        <div class="glass-whisper reveal" style="--delay: 0.44s">
+          <p>
+            Every quiet night, every loud laugh, every beat my heart skipped without
+            warning — somehow, every road in my mind always led back to you.
+            You are the softest part of my hardest days, and the brightest magic
+            I want to carry into 2027.
+          </p>
+          <span class="romantic-micro-line">“Hazaron chehron mein dil ne bas tumhein hi dhoondha.”</span>
+        </div>
+
+        <div class="scroll-whisper reveal" style="--delay: 0.6s">
+          <span>keep scrolling, my favourite person</span>
+          <span class="down-arrow">↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 2: CARE, GRATITUDE & "COLOURS IN MY BORING LIFE"
+    ============================================================= -->
+    <section class="chapter care-section" id="care" data-theme="care">
+      <div class="color-bloom-bg" id="color-bloom-bg" aria-hidden="true"></div>
+
+      <div class="care-container">
+        <div class="boring-to-bright reveal">
+          <p class="mono-whisper">Before you, my days were quiet… a little grey, a little boring.</p>
+          <h2 class="bloom-headline">
+            Then <span class="vibrant-burst-word">you</span> walked in and spilled
+            <span class="rainbow-word">colours</span> everywhere.
+          </h2>
+        </div>
+
+        <div class="feelings-grid">
+          <article class="feeling-card card-care reveal" style="--delay: 0.08s">
+            <div class="card-glow"></div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <span class="card-tag">01 • From Deep Inside</span>
+            <h3>I really, truly worry about you</h3>
+            <p>
+              More than I ever let on… I wonder if you're okay, if you slept peacefully,
+              if you ate properly, or if anything tiny upset your heart today.
+              Your smile and your peace matter to me more than you could imagine.
+            </p>
+          </article>
+
+          <article class="feeling-card card-thanks reveal" style="--delay: 0.22s">
+            <div class="card-glow"></div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <span class="card-tag">02 • Pure Gratitude</span>
+            <h3>Thank you for all the happiness</h3>
+            <p>
+              Every random laugh, every silly joke, every conversation that turned
+              an exhausting day into my favorite memory — thank you for giving me a
+              kind of happiness I honestly didn't know existed until you.
+            </p>
+          </article>
+
+          <article class="feeling-card card-colours reveal" style="--delay: 0.36s">
+            <div class="card-glow"></div>
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </div>
+            <span class="card-tag">03 • My Rainbow</span>
+            <h3>The colours in my boring life</h3>
+            <p>
+              Before you, life was just black, white, and routine. You painted it
+              in sunset corals, loud magenta laughs, and molten golden mornings.
+              Even the most ordinary days glow just because you're in them.
+            </p>
+          </article>
+        </div>
+
+        <!-- Interactive Color Palette she can tap -->
+        <div class="palette-experience reveal" style="--delay: 0.45s">
+          <p class="palette-prompt">Tap every colour you brought into my life</p>
+          <div class="color-orbs" role="group" aria-label="Interactive shades of happiness">
+            <button
+              class="color-orb-btn"
+              type="button"
+              style="--orb: #ff2e93; --orb-2: #ff80bf"
+              data-shade="Wild Rose"
+              data-note="The blush my heart catches every single time your name lights up my screen."
+              aria-label="Wild Rose shade"
+            ></button>
+            <button
+              class="color-orb-btn"
+              type="button"
+              style="--orb: #ffb703; --orb-2: #ffe57f"
+              data-shade="Molten Gold"
+              data-note="The pure warmth of your laugh — brighter than a thousand midnight fireworks."
+              aria-label="Molten Gold shade"
+            ></button>
+            <button
+              class="color-orb-btn"
+              type="button"
+              style="--orb: #ff5d5d; --orb-2: #ffa07a"
+              data-shade="Sunset Coral"
+              data-note="How soft and safe the whole world feels whenever I talk to you."
+              aria-label="Sunset Coral shade"
+            ></button>
+            <button
+              class="color-orb-btn"
+              type="button"
+              style="--orb: #9b5de5; --orb-2: #d6a4ff"
+              data-shade="Dream Violet"
+              data-note="All the late-night thoughts and silent prayers where I wish you endless happiness."
+              aria-label="Dream Violet shade"
+            ></button>
+            <button
+              class="color-orb-btn"
+              type="button"
+              style="--orb: #00e5c3; --orb-2: #7efce8"
+              data-shade="Fresh Teal"
+              data-note="The calm breath I take just knowing you're safe, smiling, and doing okay."
+              aria-label="Fresh Teal shade"
+            ></button>
+          </div>
+          <div class="shade-reveal-box" id="shade-reveal-box" aria-live="polite">
+            <span class="shade-name" id="shade-name">Pick a colour ↑</span>
+            <p class="shade-note" id="shade-note">Each shade holds a little truth I've been keeping for you.</p>
+          </div>
+          <p class="secret-heartbeat-line">
+            <span>♥</span> Even in a room full of a thousand voices, my heart still listens for yours first. <span>♥</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 3: ANCIENT BURNT-EDGE CONFESSION LETTER
+    ============================================================= -->
+    <section class="chapter letter-section" id="letter" data-theme="letter">
+      <div class="candle-aura" aria-hidden="true"></div>
+
+      <div class="letter-stage">
+        <div class="letter-intro reveal">
+          <p class="chapter-kicker">Something ancient &amp; timeless • Just for your eyes</p>
+          <h2 class="letter-section-title">A Confession Written in Firelight</h2>
+          <p class="letter-section-sub">
+            The edges are burnt by every moment I held these words back…
+            break the crimson wax seal to read what my heart has been dying to say.
+          </p>
+        </div>
+
+        <!-- The Sealed Ancient Folio Wrapper -->
+        <div class="parchment-scene reveal" id="parchment-scene" style="--delay: 0.2s">
+          <!-- Floating ash/ember sparks orbiting the burnt edges -->
+          <div class="ember-field" id="ember-field" aria-hidden="true"></div>
+
+          <!-- SEALED COVER STATE -->
+          <div class="sealed-overlay" id="sealed-overlay">
+            <div class="burnt-sheet sealed-sheet" aria-hidden="true">
+              <div class="burnt-shadow-layer"></div>
+              <div class="burnt-char-layer"></div>
+              <div class="burnt-scorch-layer"></div>
+              <div class="burnt-paper-face sealed-face">
+                <div class="fold-crease crease-h"></div>
+                <div class="fold-crease crease-v"></div>
+                <div class="sealed-engraving">
+                  <span class="engraving-line">Strictly For</span>
+                  <span class="engraving-name">Meri Arfu</span>
+                  <span class="engraving-date">New Year's Eve • 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Crimson & Gold Wax Seal -->
+            <button
+              class="wax-seal-btn"
+              id="wax-seal-btn"
+              type="button"
+              aria-label="Break the wax seal to open the confession letter"
+            >
+              <span class="seal-pulse-ring"></span>
+              <span class="seal-half seal-left" aria-hidden="true">
+                <span class="seal-wax-base"></span>
+                <span class="seal-inner-ring"></span>
+                <span class="seal-monogram">A</span>
+              </span>
+              <span class="seal-half seal-right" aria-hidden="true">
+                <span class="seal-wax-base"></span>
+                <span class="seal-inner-ring"></span>
+                <span class="seal-monogram">A</span>
+              </span>
+              <span class="seal-cta-label">Tap to Break the Seal</span>
+            </button>
+          </div>
+
+          <!-- UNFOLDED ANCIENT BURNT CONFESSION LETTER -->
+          <article class="burnt-sheet open-letter" id="open-letter" aria-hidden="true">
+            <!-- Multi-layer jagged charred & scorched edges on ALL 4 sides -->
+            <div class="burnt-shadow-layer" aria-hidden="true"></div>
+            <div class="burnt-ember-rim" aria-hidden="true"></div>
+            <div class="burnt-char-layer" aria-hidden="true"></div>
+            <div class="burnt-scorch-layer" aria-hidden="true"></div>
+
+            <!-- Authentic antique cotton parchment paper face -->
+            <div class="burnt-paper-face letter-face">
+              <!-- Realistic aging stains & creases -->
+              <div class="paper-stain stain-tl" aria-hidden="true"></div>
+              <div class="paper-stain stain-br" aria-hidden="true"></div>
+              <div class="paper-stain stain-tr" aria-hidden="true"></div>
+              <div class="paper-fold-line fold-1" aria-hidden="true"></div>
+              <div class="paper-fold-line fold-2" aria-hidden="true"></div>
+              <div class="inner-burn-vignette" aria-hidden="true"></div>
+
+              <!-- Antique filigree corner ornaments -->
+              <svg class="filigree f-tl" viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M8,72 C8,38 22,18 72,8 M18,52 C18,32 32,20 52,18 M12,18 Q26,26 18,40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="15" cy="15" r="2.6" fill="currentColor"/>
+              </svg>
+              <svg class="filigree f-tr" viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M8,72 C8,38 22,18 72,8 M18,52 C18,32 32,20 52,18 M12,18 Q26,26 18,40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="15" cy="15" r="2.6" fill="currentColor"/>
+              </svg>
+              <svg class="filigree f-bl" viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M8,72 C8,38 22,18 72,8 M18,52 C18,32 32,20 52,18 M12,18 Q26,26 18,40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="15" cy="15" r="2.6" fill="currentColor"/>
+              </svg>
+              <svg class="filigree f-br" viewBox="0 0 80 80" aria-hidden="true">
+                <path d="M8,72 C8,38 22,18 72,8 M18,52 C18,32 32,20 52,18 M12,18 Q26,26 18,40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="15" cy="15" r="2.6" fill="currentColor"/>
+              </svg>
+
+              <!-- Letter Content -->
+              <div class="letter-inner-scroll">
+                <div class="letter-header-meta">
+                  <span class="antique-rule"></span>
+                  <span class="letter-dateline">January 1, 2027 &nbsp;•&nbsp; Under the New Year Stars</span>
+                  <span class="antique-rule"></span>
+                </div>
+
+                <h3 class="letter-salutation">My Dearest Arfu,</h3>
+
+                <div class="letter-body">
+                  <p class="drop-cap">
+                    Okay, full honesty before you read further—I didn’t have a lot of time to
+                    write this all down properly, so I literally asked AI to help me put my
+                    feelings into words. Funny thing is, even an AI struggled to capture how
+                    annoying yet ridiculously cute you are, especially
+                    <em>jab hum be-wajah larte hain aur paanch second baad khud hi hans parhte hain.</em>
+                  </p>
+                  <p>
+                    Somewhere between all those silly arguments, being each other’s bestie,
+                    <em>aur har random baat share karte karte,</em> you quietly became my
+                    <strong>favorite habit.</strong>
+                  </p>
+                  <p class="letter-confession-peak">
+                    Sahi kehte hain log — <em>“Tumse larna bhi zaroori hai, aur tumhein manana
+                    bhi... kyunki is sab ke darmiyan hi mera dil tum par aa gaya.”</em>
+                  </p>
+                  <p>
+                    So, I made this little corner of the internet just for you—because even if
+                    these words got a little tech help, the way my heart skips a beat every time
+                    I think about you (<em>aur jitna buri tarah main tumhein apna banana chahta
+                    hoon</em>) is <strong>completely real.</strong>
+                  </p>
+                </div>
+
+                <div class="letter-signoff">
+                  <div class="signoff-left">
+                    <p class="closing-line">With every heartbeat &amp; colour in my soul,</p>
+                    <p class="signature">Always Yours</p>
+                    <p class="ps-note">P.S. Happy New Year 2027, meri Arfu. You will always be my sweetest dua and favourite wish. ♥</p>
+                  </div>
+                  <div class="broken-seal-stamp" aria-hidden="true">
+                    <span>♥</span>
+                    <small>SEALED<br />2027</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button class="reseal-btn" id="reseal-btn" type="button" hidden>
+          ↻ Fold &amp; Seal Letter Again
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 4: NEW YEAR 2027 CELEBRATION FINALE
+    ============================================================= -->
+    <section class="chapter finale-section" id="finale" data-theme="finale">
+      <div class="finale-card reveal">
+        <div class="year-badge">
+          <span class="yr-old">2026</span>
+          <span class="yr-arrow">→</span>
+          <span class="yr-new">2027</span>
+        </div>
+
+        <div class="live-clock-box" id="live-clock-box">
+          <div class="clock-grid" id="clock-grid">
+            <div class="clock-unit"><span id="cd-hours">00</span><small>HRS</small></div>
+            <span class="clock-colon">:</span>
+            <div class="clock-unit"><span id="cd-mins">00</span><small>MIN</small></div>
+            <span class="clock-colon">:</span>
+            <div class="clock-unit"><span id="cd-secs">00</span><small>SEC</small></div>
+          </div>
+          <p class="clock-caption" id="clock-caption">Until our brand-new year begins</p>
+        </div>
+
+        <h2 class="finale-headline">
+          So, <span class="arfu-script-inline">Meri Arfu…</span><br />
+          will you step into 2027 with me?
+        </h2>
+
+        <div class="finale-actions" id="finale-actions">
+          <button class="btn-primary-glow" id="btn-yes" type="button">
+            Yes, let's make 2027 magic ✨
+          </button>
+          <button class="btn-secondary-glass" id="btn-shy" type="button">
+            Tell me in person, silly 😄
+          </button>
+        </div>
+
+        <div class="celebration-response" id="celebration-response" hidden aria-live="polite">
+          <div class="resp-badge">♥ HAPPY NEW YEAR 2027, MERI ARFU ♥</div>
+          <p id="resp-message"></p>
+          <button class="btn-fireworks-more" id="btn-fireworks-more" type="button">
+            🎆 Launch More Fireworks
+          </button>
+        </div>
+      </div>
+
+      <!-- Moonlit Final Closing Line -->
+      <aside class="moon-closing-card reveal" style="--delay: 0.2s" aria-label="Final Closing Dua">
+        <div class="moon-halo" aria-hidden="true"></div>
+        <div class="crescent-wrap" aria-hidden="true">
+          <svg class="crescent-svg" viewBox="0 0 64 64" fill="none">
+            <path
+              d="M41.5 11.2A21.5 21.5 0 1 0 52.8 42.5 17.5 17.5 0 0 1 41.5 11.2Z"
+              fill="url(#moonGrad)"
+            />
+            <circle cx="48" cy="18" r="2.1" fill="#fff5cc" />
+            <circle cx="54" cy="27" r="1.4" fill="#ffe1e8" />
+            <circle cx="43" cy="25" r="1.2" fill="#ffd166" />
+            <defs>
+              <linearGradient id="moonGrad" x1="12" y1="8" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff9db" />
+                <stop offset="0.55" stop-color="#ffd166" />
+                <stop offset="1" stop-color="#ff9ebb" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="moon-kicker">One last dua from my heart</span>
+        <blockquote class="moon-quote">
+          “i know chand kisi ka ho nhi skta isliye allah tumhe hamesha khush or abad rkhe or mjh jese ghatiya insan se dur rkhe”
+        </blockquote>
+        <div class="moon-divider" aria-hidden="true">
+          <span></span><i>♥</i><span></span>
+        </div>
+      </aside>
+
+      <footer class="tiny-footer">
+        Crafted with all my heart for <strong>Meri Arfu</strong> • Happy New Year 2027
+      </footer>
+    </section>
+  </main>
+
+  <!-- Subtle floating toast for celebratory feedback -->
+  <div class="magic-toast" id="magic-toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
